@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Art Generator</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MEDIA ART GENERATOR</h1>
+      <p>프롬프트를 입력하면 AI가 미디어 아트 영상을 생성합니다</p>
+    </header>
+
+    <!-- Prompt Input -->
+    <div class="section">
+      <div class="section-label">Prompt</div>
+      <div class="prompt-container">
+        <textarea
+          id="prompt-input"
+          class="prompt-input"
+          placeholder="영상의 장면을 묘사해주세요...&#10;&#10;예: 어둠 속에서 천천히 형태가 와해되는 인간의 얼굴, 안개 속 비현실적 풍경"
+          maxlength="2000"
+        ></textarea>
+        <span id="char-count" class="char-count">0</span>
+      </div>
+    </div>
+
+    <!-- Style Presets -->
+    <div class="section">
+      <div class="section-label">Style Preset</div>
+      <div class="preset-grid">
+        {% for key, preset in style_presets.items() %}
+        {% if key != 'none' %}
+        <div class="preset-card {% if key == 'dreamlike-horror' %}active{% endif %}" data-style="{{ key }}">
+          <div class="preset-name">{{ preset.name }}</div>
+          <div class="preset-desc">{{ preset.description }}</div>
+        </div>
+        {% endif %}
+        {% endfor %}
+        <div class="preset-card" data-style="none">
+          <div class="preset-name">프리셋 없음</div>
+          <div class="preset-desc">직접 프롬프트만 사용</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Model Selection -->
+    <div class="section">
+      <div class="section-label">Model</div>
+      <div class="model-selector">
+        {% for key, model in models.items() %}
+        <div class="model-option {% if key == 'minimax-video' %}active{% endif %}" data-model="{{ key }}">
+          <div class="model-name">{{ model.name }}</div>
+          <div class="model-desc">{{ model.description }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Generate Button -->
+    <div class="section">
+      <button id="generate-btn" class="generate-btn">영상 생성하기</button>
+      <p style="text-align: center; margin-top: 8px; font-size: 0.7rem; color: var(--text-muted);">Ctrl + Enter</p>
+    </div>
+
+    <!-- Output Section -->
+    <div id="output-section" class="output-section">
+      <div id="status-bar" class="status-bar" style="display: none;">
+        <div id="status-dot" class="status-dot"></div>
+        <div id="status-text" class="status-text"></div>
+      </div>
+
+      <div id="loading-visual" class="loading-visual">
+        <div class="loading-text">GENERATING...</div>
+      </div>
+
+      <div id="error-message" class="error-message"></div>
+
+      <div id="video-container" class="video-container">
+        <video id="video-player" controls loop autoplay muted></video>
+      </div>
+
+      <div id="generated-prompt" class="generated-prompt">
+        <div class="prompt-label">Full Prompt Sent</div>
+        <div id="prompt-text" class="prompt-text"></div>
+      </div>
+    </div>
+
+    <!-- History -->
+    <div class="history-section">
+      <div class="section-label">History</div>
+      <div id="history-list"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
